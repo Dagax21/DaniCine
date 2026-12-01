@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="description" content="DaniCine: catálogo de películas con FastAPI, SQLite y JWT." />
+  <title>DaniCine | Tu colección de películas</title>
+  <link rel="stylesheet" href="/app/assets/styles.css" />
+  <script src="/app/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <nav class="topbar" aria-label="Navegación principal">
+      <a class="brand" href="/app" aria-label="DaniCine inicio"><span class="brand-mark">▶</span><span>DANI<span class="brand-accent">CINE</span></span></a>
+      <div class="navlinks"><a href="#inicio" class="nav-current">Inicio</a><a href="#catalogo">Películas</a><a href="/docs" target="_blank" rel="noopener noreferrer">API Docs ↗</a></div>
+      <div class="nav-right"><span class="connection"><span class="connection-dot"></span><span id="backend-status">Conectando…</span></span><button id="refresh-btn" class="btn btn-ghost" type="button" title="Actualizar catálogo">↻ <span class="refresh-text">Actualizar</span></button><button id="new-btn" class="btn btn-red" type="button" disabled>＋ Agregar película</button></div>
+    </nav>
+
+    <main>
+      <section class="hero" id="inicio" aria-label="Película destacada">
+        <div class="hero-art" id="hero-art" aria-hidden="true"><div class="hero-art-orb"></div><span class="hero-art-glyph" id="hero-art-glyph">✦</span><div class="hero-art-grain"></div></div>
+        <div class="hero-shade"></div>
+        <div class="hero-inner"><span class="kicker"><span class="live-dot"></span> TU COLECCIÓN · FASTAPI + SQLITE</span><div class="hero-label">ESTRENO EN TU BIBLIOTECA</div><h1 id="hero-title">El cine empieza aquí.</h1><p id="hero-summary">Explora, organiza y administra tu propia colección de películas. Un catálogo visual conectado a tu API.</p><div class="hero-meta" id="hero-meta"><span>CATÁLOGO PERSONAL</span><span>•</span><span>JWT SEGURO</span><span>•</span><span>CRUD COMPLETO</span></div><div class="hero-actions"><button type="button" class="btn btn-white" id="hero-details">ⓘ Ver detalles</button><button type="button" class="btn btn-glass" id="hero-scroll">Explorar catálogo ↓</button></div></div>
+        <div class="hero-counter"><strong id="total-count">0</strong><span>títulos en tu colección</span></div>
+      </section>
+
+      <section class="auth-section wrap" aria-labelledby="auth-title"><div class="auth-copy"><span class="eyebrow">ACCESO AL CATÁLOGO</span><h2 id="auth-title">Tu cuenta, tus películas.</h2><p id="session-detail">Inicia sesión para visualizar y administrar tus registros.</p></div><form id="login-form" class="login-form"><label class="sr-only" for="email">Correo</label><input id="email" type="email" placeholder="Correo electrónico" autocomplete="username" required /><label class="sr-only" for="password">Contraseña</label><input id="password" type="password" placeholder="Contraseña" autocomplete="current-password" required /><button type="submit" id="login-btn" class="btn btn-red">Iniciar sesión</button><button type="button" id="logout-btn" class="btn btn-outline" hidden>Cerrar sesión</button></form><div class="auth-state"><span class="session-indicator" id="session-status">Sin iniciar</span></div></section>
+
+      <div class="wrap alerts"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div></div>
+
+      <section class="catalogue wrap" id="catalogo"><div class="catalogue-heading"><div><span class="eyebrow">TU BIBLIOTECA DE CINE</span><h2>Películas de tu colección <span class="heading-count" id="collection-count">0</span></h2></div><div class="catalogue-controls"><label class="search-field"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar películas..." aria-label="Buscar películas por título"/></label><label class="sr-only" for="category">Filtrar por género</label><select id="category"><option value="">Todos los géneros</option></select></div></div>
+        <div class="genre-strip" id="genre-strip" aria-label="Filtros rápidos de género"></div>
+        <div id="movie-grid" class="movie-grid" aria-live="polite"><div class="empty-state"><div class="empty-icon">🎬</div><h3>¡La función está por comenzar!</h3><p>Inicia sesión para descubrir las películas guardadas en tu base de datos.</p></div></div>
+        <div class="collection-bottom"><div><strong id="avg-rating">—</strong><span>Calificación promedio de la colección</span></div><div><strong id="collection-categories">0</strong><span>Géneros disponibles</span></div><div><strong>SQLite</strong><span>Almacenamiento de tu API</span></div></div>
+      </section>
+    </main>
+    <footer class="footer wrap"><span class="brand brand-small"><span class="brand-mark">▶</span>DANI<span class="brand-accent">CINE</span></span><span>Proyecto educativo · FastAPI · Pydantic · JWT · SQLAlchemy</span><a href="/docs" target="_blank" rel="noopener noreferrer">Documentación Swagger ↗</a></footer>
+  </div>
+
+  <dialog id="details-dialog" class="details-dialog" aria-labelledby="details-title"><div class="details-layout"><div class="details-poster" id="details-art"><span id="details-art-glyph">✦</span></div><div class="details-info"><button type="button" class="dialog-close" id="close-details" aria-label="Cerrar detalles">✕</button><span class="eyebrow">FICHA DE PELÍCULA</span><h2 id="details-title"></h2><div class="details-meta" id="details-meta"></div><p id="details-overview"></p><div class="details-buttons"><button type="button" class="btn btn-red" id="details-edit">✎ Editar película</button><button type="button" class="btn btn-outline btn-danger" id="details-delete">Eliminar</button></div></div></div></dialog>
+
+  <dialog id="movie-dialog" class="form-dialog" aria-labelledby="form-title"><form id="movie-form" class="movie-form"><div class="dialog-titlebar"><div><span class="eyebrow">GESTIÓN DE CATÁLOGO · SQLITE</span><h2 id="form-title">Agregar película</h2><p>Completa la ficha para guardarla en tu base de datos.</p></div><button type="button" class="dialog-close" id="close-dialog" aria-label="Cerrar formulario">✕</button></div><div class="fields"><label>ID <small>1 – 100</small><input type="number" id="movie-id" min="1" max="100" required /></label><label>Año <small>1888 – 2100</small><input type="number" id="movie-year" min="1888" max="2100" required /></label><label class="wide">Título de película <small>3 – 60 caracteres</small><input id="movie-title" minlength="3" maxlength="60" placeholder="Ej. Interstellar" required /></label><label>Calificación <small>0 – 10</small><input type="number" step="0.1" id="movie-rating" min="0" max="10" required /></label><label>Categoría <small>3 – 15 caracteres</small><input id="movie-category" minlength="3" maxlength="15" placeholder="Ej. Ciencia ficción" required /></label><label class="wide">Sinopsis <small>3 – 500 caracteres</small><textarea id="movie-overview" minlength="3" maxlength="500" rows="4" placeholder="¿De qué trata esta película?" required></textarea></label></div><div class="form-actions"><button type="button" class="btn btn-outline" id="cancel-dialog">Cancelar</button><button type="submit" class="btn btn-red" id="save-btn">Guardar película</button></div></form></dialog>
+</body>
+</html>
